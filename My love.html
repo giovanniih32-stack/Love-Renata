@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi niñita 💌</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Georgia,serif;
+color:white;
+text-align:center;
+background-image:url("https://i.ibb.co/1GTFCWSR/3eef98fab307c46602aa21d437d85afa.jpg");
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+overflow-x:hidden;
+}
+
+.overlay{
+background:rgba(0,0,0,0.65);
+min-height:100vh;
+padding:40px;
+}
+
+h1{
+font-size:42px;
+text-shadow:0 0 20px #ff4df0;
+}
+
+.music button{
+background:linear-gradient(45deg,#ff00ff,#ff4df0);
+border:none;
+padding:12px 30px;
+border-radius:20px;
+color:white;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 0 20px #ff4df0;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:25px;
+margin-top:40px;
+}
+
+.carta{
+width:260px;
+height:160px;
+background:rgba(255,255,255,0.1);
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+font-size:20px;
+transition:0.4s;
+box-shadow:0 0 20px #ff4df0;
+}
+
+.carta:hover{
+transform:scale(1.12) rotate(-2deg);
+box-shadow:0 0 40px #ff4df0;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.modal-content{
+background:rgba(0,0,0,0.7);
+border-radius:20px;
+padding:30px;
+max-width:500px;
+animation:aparecer 0.7s;
+box-shadow:0 0 40px #ff4df0;
+}
+
+@keyframes aparecer{
+from{transform:scale(0.6);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+.modal img{
+width:200px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 0 25px white;
+}
+
+.close{
+margin-top:20px;
+padding:10px 25px;
+border:none;
+border-radius:10px;
+background:#ff4df0;
+cursor:pointer;
+color:white;
+}
+
+.neonHeart{
+position:fixed;
+font-size:22px;
+color:#ff4df0;
+text-shadow:
+0 0 5px #ff4df0,
+0 0 10px #ff4df0,
+0 0 20px #ff4df0,
+0 0 40px #ff00ff;
+animation:flotar 7s linear infinite;
+}
+
+@keyframes flotar{
+0%{transform:translateY(110vh) scale(0.7);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh) scale(1.2);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>💌 Para mi niñita Renata 💌</h1>
+
+<div class="music">
+<button onclick="playMusic()">🎵 Reproducir nuestra canción</button>
+</div>
+
+<div class="container">
+
+<div class="carta" onclick="abrir(1)">💌 Carta 1</div>
+<div class="carta" onclick="abrir(2)">💖 Carta 2</div>
+<div class="carta" onclick="abrir(3)">✨ Carta 3</div>
+<div class="carta" onclick="abrir(4)">💞 Carta 4</div>
+<div class="carta" onclick="abrir(5)">💗 Carta 5</div>
+<div class="carta" onclick="abrir(6)">🌙 Carta 6</div>
+
+</div>
+
+<audio id="musica" loop>
+<source src="https://files.catbox.moe/olihdt.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<!-- CARTAS -->
+
+<div class="modal" id="c1">
+<div class="modal-content">
+<img src="https://i.ibb.co/Y4BKkkCC/IMG-20260404-000012-710.jpg">
+<p>
+Mi niñita Renata…  
+No puedo darte cartas en persona como me gustaría,  
+pero sí puedo enviarte estas pequeñas cartas digitales.  
+Cada palabra aquí nace simplemente de pensar en ti.
+</p>
+<button class="close" onclick="cerrar()">Cerrar</button>
+</div>
+</div>
+
+<div class="modal" id="c2">
+<div class="modal-content">
+<img src="https://i.ibb.co/Y4BKkkCC/IMG-20260404-000012-710.jpg">
+<p>
+Desde que te conocí algo cambió en mí.  
+No fue algo exagerado, simplemente empezaste  
+a ocupar un lugar especial en mis pensamientos.
+</p>
+<button class="close" onclick="cerrar()">Cerrar</button>
+</div>
+</div>
+
+<div class="modal" id="c3">
+<div class="modal-content">
+<img src="https://i.ibb.co/Y4BKkkCC/IMG-20260404-000012-710.jpg">
+<p>
+Si alguna vez piensas que podría ser infiel  
+o hacer algo que te lastime…  
+créeme que no soy ese tipo de persona.  
+Cuando alguien me importa, la respeto.
+</p>
+<button class="close" onclick="cerrar()">Cerrar</button>
+</div>
+</div>
+
+<div class="modal" id="c4">
+<div class="modal-content">
+<img src="https://i.ibb.co/Y4BKkkCC/IMG-20260404-000012-710.jpg">
+<p>
+Hace tiempo que no te veo  
+y la verdad extraño tu carita.  
+A veces me pregunto cuándo  
+volveré a verte otra vez.
+</p>
+<button class="close" onclick="cerrar()">Cerrar</button>
+</div>
+</div>
+
+<div class="modal" id="c5">
+<div class="modal-content">
+<img src="https://i.ibb.co/Y4BKkkCC/IMG-20260404-000012-710.jpg">
+<p>
+También quiero ser sincero contigo.  
+A veces me gustaría sentir un poco más de interés de tu parte.  
+No lo digo como reclamo…  
+solo porque cuando alguien te importa  
+quieres sentir ese cariño también.
+</p>
+<button class="close" onclick="cerrar()">Cerrar</button>
+</div>
+</div>
+
+<div class="modal" id="c6">
+<div class="modal-content">
+<img src="https://i.ibb.co/Y4BKkkCC/IMG-20260404-000012-710.jpg">
+<p>
+Ojalá pronto podamos vernos otra vez.  
+Mientras tanto estas cartas solo quieren recordarte  
+que hay alguien que sonríe cuando piensa en ti.  
+Mi niñita.
+</p>
+<button class="close" onclick="cerrar()">Cerrar</button>
+</div>
+</div>
+
+<script>
+
+function abrir(n){
+document.getElementById("c"+n).style.display="flex"
+}
+
+function cerrar(){
+document.querySelectorAll(".modal").forEach(x=>x.style.display="none")
+}
+
+function playMusic(){
+document.getElementById("musica").play()
+}
+
+for(let i=0;i<40;i++){
+let heart=document.createElement("div")
+heart.className="neonHeart"
+heart.innerHTML="❤"
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(4+Math.random()*4)+"s"
+document.body.appendChild(heart)
+}
+
+</script>
+
+</body>
+</html>
